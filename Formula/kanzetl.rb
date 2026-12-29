@@ -1,8 +1,8 @@
 class Kanzetl < Formula
   desc "Git cold-storage archiver with pluggable secret backends for AI harnesses"
   homepage "https://github.com/digitalforgeca/kanzetl"
-  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.4.1.tar.gz"
-  sha256 "568242208d16580529e588f3fd13b2f894bc74e822a4c723f3b0d5f4a30577ac"
+  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.5.0.tar.gz"
+  sha256 "55c7a7c4b192c666e1decd887c2c2e6735db0f269c3cf891e3af6c1cc6c62894"
   license "MIT"
   head "https://github.com/digitalforgeca/kanzetl.git", branch: "main"
 
@@ -19,10 +19,10 @@ class Kanzetl < Formula
   def caveats
     <<~EOS
       To get started:
-        1. Create a private GitHub repo (ensure SSH auth & github.com in ~/.ssh/known_hosts):
-             gh repo create <you>/agent-archive --private
+        1. Create a private Git repo on any service (GitHub, GitLab, Codeberg, Forgejo/Gitea, SSH, or bare NAS).
         2. Initialize kanzetl and wire your coding harness hooks:
-             kanzetl init --repo <you>/agent-archive --install auto
+             kanzetl init --repo git@gitlab.com:<you>/agent-archive.git --install auto
+             # or GitHub shorthand: kanzetl init --repo <you>/agent-archive --install auto
         3. Preview safely before archiving:
              kanzetl status && kanzetl sync --dry-run
     EOS
@@ -32,9 +32,11 @@ class Kanzetl < Formula
     assert_match version.to_s, shell_output("#{bin}/kanzetl --version")
     cfg = testpath/"config.json"
     repo = testpath/"archive-repo"
-    system bin/"kanzetl", "--config", cfg, "init", "--repo", "example/agent-archive", "--local-repo", repo
+    system bin/"kanzetl", "--config", cfg, "init", "--repo", "git@gitlab.com:example/agent-archive.git", "--branch", "archive", "--local-repo", repo
     assert_predicate cfg, :exist?
-    assert_match "example/agent-archive", shell_output("#{bin}/kanzetl --config #{cfg} status")
+    out = shell_output("#{bin}/kanzetl --config #{cfg} status")
+    assert_match "gitlab.com/example/agent-archive", out
+    assert_match "branch=archive", out
     assert_match "backend=none", shell_output("#{bin}/kanzetl --config #{cfg} vault status")
   end
 end
