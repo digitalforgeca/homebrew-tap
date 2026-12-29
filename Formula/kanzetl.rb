@@ -1,8 +1,8 @@
 class Kanzetl < Formula
-  desc "Git cold-storage archiver and local secret vault for AI coding harnesses"
+  desc "Git cold-storage archiver with pluggable secret backends for AI harnesses"
   homepage "https://github.com/digitalforgeca/kanzetl"
-  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.3.0.tar.gz"
-  sha256 "d2c7c8a2def5b3b8930edd78ea30eef59ab11fa3e1df6a2a274764f2a40538ce"
+  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.4.0.tar.gz"
+  sha256 "17f19e658d100184b9111a55e6f58a896ffda2a29b43ff8b5560dad1be21a16e"
   license "MIT"
   head "https://github.com/digitalforgeca/kanzetl.git", branch: "main"
 
@@ -35,5 +35,6 @@ class Kanzetl < Formula
     system bin/"kanzetl", "--config", cfg, "init", "--repo", "example/agent-archive", "--local-repo", repo
     assert_predicate cfg, :exist?
     assert_match "example/agent-archive", shell_output("#{bin}/kanzetl --config #{cfg} status")
+    assert_match "backend=none", shell_output("#{bin}/kanzetl --config #{cfg} vault status")
   end
 end

@@ -19,4 +19,4 @@ brew install digitalforgeca/tap/kanzetl
 
 | Formula | Description |
 | :--- | :--- |
-| `kanzetl` | Zero-dependency Git cold-storage archiver and local `chmod 600` secret vault for AI coding harnesses (`agy`, `claude`, `codex`) |
+| `kanzetl` | Zero-dependency Git cold-storage archiver with redact-only default and pluggable secret backends for AI coding harnesses (`agy`, `claude`, `codex`) |
