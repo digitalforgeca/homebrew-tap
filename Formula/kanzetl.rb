@@ -1,8 +1,8 @@
 class Kanzetl < Formula
   desc "Git cold-storage archiver with pluggable secret backends for AI harnesses"
   homepage "https://github.com/digitalforgeca/kanzetl"
-  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.5.0.tar.gz"
-  sha256 "55c7a7c4b192c666e1decd887c2c2e6735db0f269c3cf891e3af6c1cc6c62894"
+  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.5.1.tar.gz"
+  sha256 "8d01273d9c2cb109c2dc88a3c26132841266c16a5203adffbcd556bcabd79f6e"
   license "MIT"
   head "https://github.com/digitalforgeca/kanzetl.git", branch: "main"
 
