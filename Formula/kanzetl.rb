@@ -1,8 +1,8 @@
 class Kanzetl < Formula
   desc "Git cold-storage archiver with pluggable secret backends for AI harnesses"
   homepage "https://github.com/digitalforgeca/kanzetl"
-  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.4.0.tar.gz"
-  sha256 "17f19e658d100184b9111a55e6f58a896ffda2a29b43ff8b5560dad1be21a16e"
+  url "https://github.com/digitalforgeca/kanzetl/archive/refs/tags/v1.4.1.tar.gz"
+  sha256 "568242208d16580529e588f3fd13b2f894bc74e822a4c723f3b0d5f4a30577ac"
   license "MIT"
   head "https://github.com/digitalforgeca/kanzetl.git", branch: "main"
 
@@ -11,7 +11,7 @@ class Kanzetl < Formula
   def install
     libexec.install "kanzetl", "bin"
     python = Formula["python@3.14"].opt_bin/"python3.14"
-    inreplace libexec/"bin/kanzetl", "#!/usr/bin/env python3", "#!#{python}"
+    inreplace libexec/"bin/kanzetl", "#!/usr/bin/env python3", "#!#{python} -P"
     chmod 0755, libexec/"bin/kanzetl"
     bin.install_symlink libexec/"bin/kanzetl"
   end
@@ -19,7 +19,7 @@ class Kanzetl < Formula
   def caveats
     <<~EOS
       To get started:
-        1. Create a private GitHub repo for your session archive:
+        1. Create a private GitHub repo (ensure SSH auth & github.com in ~/.ssh/known_hosts):
              gh repo create <you>/agent-archive --private
         2. Initialize kanzetl and wire your coding harness hooks:
              kanzetl init --repo <you>/agent-archive --install auto
